@@ -1,0 +1,46 @@
+---
+title: "Advanced styling with the Vertical Stack styles option"
+description: "Learn how to use the styles option to apply CSS custom properties to child cards inside Vertical Stack In Card for advanced visual customization."
+---
+
+The `styles` configuration option lets you apply CSS properties directly to the inner `ha-card` elements of each child card inside Vertical Stack In Card. This gives you precise control over the visual appearance of grouped cards — for example, overriding background colors, text colors, or any CSS custom property exposed by the Home Assistant theme.
+
+## How it works
+
+When a child card finishes rendering, Vertical Stack In Card calls its internal `_styleCard` method, which locates the `ha-card` element inside each child's shadow DOM. For every entry in the `styles` object, it calls `ele.style.setProperty(key, value)` — the standard Web API for setting both regular CSS properties and CSS custom properties (variables).
+
+This means the `styles` object is a direct mapping of CSS property names to CSS values, applied inline on each child `ha-card`.
+
+## Example
+
+```yaml
+type: 'custom:vertical-stack-in-card'
+cards:
+  - type: entities
+    entities:
+      - light.living_room
+styles:
+  '--ha-card-background': 'rgba(0, 0, 0, 0.1)'
+  color: '#ffffff'
+```
+
+<Note>
+  Style keys are CSS property names. You can use standard CSS properties like `color` or `background`, as well as CSS custom properties (variables) like `--ha-card-background`. Values must be valid CSS values for the corresponding property.
+</Note>
+
+<Tip>
+  CSS custom properties such as `--ha-card-background`, `--primary-color`, and `--secondary-text-color` are defined by the Home Assistant theme system. Overriding these variables keeps your custom styles consistent with the rest of your dashboard and avoids conflicts with theme updates.
+</Tip>
+
+## Automatic styling applied to child cards
+
+In addition to any `styles` you define, Vertical Stack In Card automatically strips several default styles from every child `ha-card` element so they visually merge into a single unified card:
+
+| Property | Value applied |
+| --- | --- |
+| `boxShadow` | `none` |
+| `borderRadius` | `0` |
+| `border` | `none` |
+| `margin` (on child nodes) | `0px` |
+
+These overrides are applied unconditionally in the `_styleCard` method, before any custom `styles` entries are processed. Because `styles` are applied afterwards, you can use a `styles` entry to restore a specific property if needed — for example, setting `border-radius` back to a non-zero value on a specific child card.

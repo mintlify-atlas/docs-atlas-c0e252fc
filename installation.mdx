@@ -1,0 +1,64 @@
+---
+title: "How to install Vertical Stack In Card in Home Assistant"
+description: "Install Vertical Stack In Card via HACS for automatic updates, or manually by downloading the JS file and registering it as a Lovelace resource."
+---
+
+There are two ways to install Vertical Stack In Card: through HACS (recommended) or by downloading the file manually. Both approaches end with the card registered as a Lovelace resource so Home Assistant can load it on your dashboard.
+
+<Tip>
+  HACS handles updates automatically. When a new version of Vertical Stack In Card is released, HACS will notify you and let you update with a single click — no manual file replacement needed.
+</Tip>
+
+## Install via HACS (recommended)
+
+HACS is the Home Assistant Community Store. Vertical Stack In Card is a default repository, so no custom URL is required.
+
+<Steps>
+  <Step title="Open HACS in Home Assistant">
+    In your Home Assistant sidebar, click **HACS**. If HACS is not installed, follow the [HACS installation guide](https://hacs.xyz/docs/use/download/download/) first.
+  </Step>
+  <Step title="Search for Vertical Stack In Card">
+    Navigate to **Frontend** and use the search bar to find **Vertical Stack In Card**.
+  </Step>
+  <Step title="Click Install">
+    Open the repository entry and click **Download**. HACS will fetch the latest release file and place it in your `www` directory.
+  </Step>
+  <Step title="Restart Home Assistant if prompted">
+    Some versions require a browser refresh or a full Home Assistant restart. Follow any on-screen instructions before proceeding to add the card to your dashboard.
+  </Step>
+</Steps>
+
+## Install manually
+
+If you prefer not to use HACS, download the JavaScript file directly and place it in your Home Assistant `www` directory.
+
+<Steps>
+  <Step title="Download the file">
+    Run the following commands to download `vertical-stack-in-card.js` and move it to `/config/www/`:
+
+    ```bash
+    wget https://raw.githubusercontent.com/ofekashery/vertical-stack-in-card/master/vertical-stack-in-card.js
+    mv vertical-stack-in-card.js /config/www/
+    ```
+  </Step>
+  <Step title="Register the resource">
+    Home Assistant must know about the file before it can load the custom card. Choose one of the two methods below.
+
+    **YAML method** — add a resource entry to your `configuration.yaml`:
+
+    ```yaml
+    resources:
+      - url: /local/vertical-stack-in-card.js?v=1.0.1
+        type: js
+    ```
+
+    **UI method** — use the graphical editor:
+
+    1. Enable **Advanced mode** in your user profile (click your username in the sidebar).
+    2. Navigate to **Settings** → **Dashboards** → **Resources**.
+    3. Click **Add resource** and fill in the form:
+       - **URL:** `/local/vertical-stack-in-card.js?v=1.0.1`
+       - **Resource type:** `JavaScript Module`
+    4. Click **Create**, then refresh your browser.
+  </Step>
+</Steps>

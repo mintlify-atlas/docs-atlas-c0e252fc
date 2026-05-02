@@ -1,0 +1,49 @@
+---
+title: "Vertical Stack In Card: frequently asked questions"
+description: "Common questions about installing, configuring, and troubleshooting Vertical Stack In Card — covering behavior, updates, the UI editor, and the styles option."
+---
+
+This page covers common questions about installing, configuring, and using Vertical Stack In Card. If you run into an issue not listed here, check the [GitHub repository](https://github.com/ofekashery/vertical-stack-in-card) for open issues and discussions.
+
+<AccordionGroup>
+  <Accordion title="How is this different from the built-in vertical-stack card?">
+    The built-in `vertical-stack` card renders each child card with its own border, shadow, and border radius, so they appear as separate visual blocks. Vertical Stack In Card strips those styles — setting `box-shadow`, `border-radius`, and `border` to `none` on each inner `ha-card` element — so all child cards appear as a single unified block without visible gaps or dividers between them.
+  </Accordion>
+
+  <Accordion title="Can I use any Lovelace card inside Vertical Stack In Card?">
+    Yes. The card calls `window.loadCardHelpers()` and uses `helpers.createCardElement()` to instantiate each child card. This is the same factory Home Assistant itself uses, so any valid Lovelace card type — including other custom cards — can be nested inside Vertical Stack In Card.
+  </Accordion>
+
+  <Accordion title="What does the `type: divider` entry do?">
+    When a child card config has `type: divider`, the card uses `helpers.createRowElement()` instead of `helpers.createCardElement()` to create that element. This renders a standard Home Assistant horizontal divider row between the surrounding cards rather than treating it as a full card.
+  </Accordion>
+
+  <Accordion title="Does the visual (UI) editor work with Vertical Stack In Card?">
+    Yes. The card implements `getConfigElement()`, which loads the built-in `hui-vertical-stack-card` editor and patches its `setConfig` method to strip config keys that Vertical Stack In Card does not support. You can configure the `title` and `cards` list through the visual editor in your dashboard.
+  </Accordion>
+
+  <Accordion title="The card isn't showing up after installation — what should I check?">
+    Work through the following checklist:
+
+    - Verify the resource is registered. For YAML-managed dashboards, confirm the entry is present in your `configuration.yaml`:
+      ```yaml
+      resources:
+        - url: /local/vertical-stack-in-card.js?v=1.0.1
+          type: js
+      ```
+      For UI-managed dashboards, go to **Settings → Dashboards → Resources**.
+    - Make sure the version query string in the resource URL matches the file you installed (e.g., `?v=1.0.1`).
+    - Hard-refresh your browser (Ctrl+Shift+R or Cmd+Shift+R) to clear the cache after adding the resource.
+    - Confirm the `type` in your card config is exactly `custom:vertical-stack-in-card`.
+  </Accordion>
+
+  <Accordion title="How do I update the card?">
+    **Via HACS:** HACS will notify you when a new release is available. Open HACS, find Vertical Stack In Card, and follow the update prompt.
+
+    **Manual install:** Download the new `vertical-stack-in-card.js` from the repository and replace the file in your `/config/www/` directory. Then update the version query string in your resource URL to match the new version, and hard-refresh your browser.
+  </Accordion>
+
+  <Accordion title="Why don't the `styles` options seem to apply?">
+    The `styles` object applies CSS properties to the `ha-card` element found inside each child card's shadow root. If a child card does not use an `ha-card` element, or uses a non-standard DOM structure, the styles will not be applied to it. Also confirm that your style keys are valid CSS property names (for example, `background-color` rather than `backgroundColor`).
+  </Accordion>
+</AccordionGroup>

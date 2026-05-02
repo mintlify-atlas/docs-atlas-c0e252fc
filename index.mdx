@@ -1,133 +1,45 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Vertical Stack In Card: group Lovelace cards together"
+description: "A custom Home Assistant Lovelace card that combines multiple cards into a single sleek card. Supports optional title, horizontal layout, and custom CSS styling."
 ---
 
-## Setting up
+Vertical Stack In Card is a lightweight custom Lovelace card for Home Assistant that lets you combine any number of cards into a single, seamlessly styled container. It removes borders and shadows from child cards, giving your dashboard a clean, unified look — no more visual clutter from stacked individual cards.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install via HACS in seconds, or download the JS file manually.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Add your first grouped card to the Lovelace dashboard in minutes.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Configuration Options" icon="sliders" href="/configuration/options">
+    Explore all available options: title, horizontal layout, and custom styles.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Examples" icon="layer-group" href="/configuration/examples">
+    See real-world configurations including horizontal layouts and styled cards.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What it does
 
-Everything you need to create world-class documentation.
+Vertical Stack In Card wraps multiple Lovelace cards inside a single `ha-card` element. Child cards have their box shadows, borders, and border-radius removed so they blend together visually. You can optionally add a title, arrange cards side-by-side with the `horizontal` option, or inject custom CSS properties to control the appearance of individual child cards.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+<Steps>
+  <Step title="Install via HACS or manually">
+    Search for **Vertical Stack In Card** in HACS and install it, or download `vertical-stack-in-card.js` and place it in your `/config/www/` directory.
+  </Step>
+  <Step title="Add the resource reference">
+    If you manage Lovelace via YAML, add the resource reference to `configuration.yaml`. If you use the UI, register it through **Settings → Dashboards → Resources**.
+  </Step>
+  <Step title="Add the card to your dashboard">
+    Use `type: custom:vertical-stack-in-card` and list your cards under the `cards` key. Optionally set a `title` or enable `horizontal` layout.
+  </Step>
+</Steps>
 
-## Make your content agent ready
+## Why use it?
 
-Make your docs work for humans and AI agents alike.
+Home Assistant's built-in `vertical-stack` card creates visual separation between cards. Vertical Stack In Card goes further by removing the styling borders between grouped cards, resulting in a single cohesive UI block. It's ideal for grouping related sensors, controls, or glance cards that belong together conceptually.
 
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Vertical Stack In Card is available in HACS as a default repository, making installation and updates straightforward.
+</Note>

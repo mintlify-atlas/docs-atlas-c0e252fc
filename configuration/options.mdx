@@ -1,0 +1,62 @@
+---
+title: "Vertical Stack In Card configuration options reference"
+description: "Complete reference for all Vertical Stack In Card configuration options, including required fields, optional properties, and their accepted values."
+---
+
+Vertical Stack In Card is configured entirely through YAML, using the standard Lovelace card configuration format. You define the card inline in your dashboard's YAML configuration or through the Lovelace UI editor. Every configuration must include a `type` and a `cards` list at minimum; all other options are optional.
+
+## Options
+
+<ParamField path="type" type="string" required>
+  Must be `custom:vertical-stack-in-card`.
+</ParamField>
+
+<ParamField path="cards" type="list" required>
+  List of cards to include. Accepts any valid Lovelace card configuration object.
+</ParamField>
+
+<ParamField path="title" type="string">
+  Title displayed at the top of the card. Default: `None`.
+</ParamField>
+
+<ParamField path="horizontal" type="boolean">
+  Stack cards horizontally side by side instead of vertically. Defaults to `false` (vertical stacking).
+</ParamField>
+
+<ParamField path="styles" type="object">
+  Custom CSS properties applied to child `ha-card` elements for advanced styling. Keys are CSS property names (including CSS custom properties such as `--ha-card-background`) and values are valid CSS values. Default: `None`.
+</ParamField>
+
+## Minimal example
+
+The only required fields are `type` and `cards`.
+
+```yaml
+type: 'custom:vertical-stack-in-card'
+cards:
+  - type: entities
+    entities:
+      - light.living_room
+```
+
+## Full example
+
+The following example uses all available options.
+
+```yaml
+type: 'custom:vertical-stack-in-card'
+title: Living Room
+horizontal: false
+cards:
+  - type: glance
+    entities:
+      - sensor.temperature_sensor
+      - sensor.humidity_sensor
+  - type: entities
+    entities:
+      - switch.livingroom_tv
+      - light.ambient_lights
+styles:
+  '--ha-card-background': 'rgba(0, 0, 0, 0.05)'
+  color: '#ffffff'
+```

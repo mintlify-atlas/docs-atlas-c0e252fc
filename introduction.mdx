@@ -1,0 +1,35 @@
+---
+title: "Vertical Stack In Card: overview and feature guide"
+description: "Vertical Stack In Card groups Lovelace cards into one unified ha-card. Supports title, horizontal layout, CSS via styles, dividers, and a visual UI editor."
+---
+
+Vertical Stack In Card is a custom Lovelace card for Home Assistant that lets you group multiple cards into a single, unified card. Unlike the built-in `vertical-stack` card, it wraps its children inside one shared `ha-card` container — removing individual card borders, shadows, and border radius — so the result looks like a single cohesive block rather than a list of visually separate stacked cards. It also ships with a visual UI editor, making it easy to configure without touching YAML.
+
+<CardGroup cols={2}>
+  <Card title="Group cards seamlessly" icon="layer-group" href="/configuration/examples">
+    Combine any number of Lovelace cards into one sleek `ha-card` container with borders and shadows automatically removed from child cards.
+  </Card>
+  <Card title="Optional title" icon="heading" href="/configuration/options">
+    Display a custom title at the top of the grouped card using the `title` configuration option.
+  </Card>
+  <Card title="Horizontal stacking" icon="arrows-left-right" href="/configuration/examples">
+    Set `horizontal: true` to arrange child cards side by side in a flex row instead of the default vertical stack.
+  </Card>
+  <Card title="Custom CSS via styles" icon="paintbrush" href="/configuration/styling">
+    Pass a `styles` object to apply custom CSS properties directly to child card elements for advanced visual tweaks.
+  </Card>
+  <Card title="Divider row support" icon="minus" href="/configuration/examples">
+    Use `type: divider` as a card entry in your `cards` list to insert a divider row between grouped cards.
+  </Card>
+  <Card title="Automatic card size" icon="ruler" href="/reference/faq">
+    Implements `getCardSize()` by summing the sizes of all child cards, so Home Assistant can calculate the correct dashboard layout height.
+  </Card>
+  <Card title="Visual UI editor" icon="sliders" href="/quickstart">
+    Includes a `getConfigElement()` implementation that reuses the built-in `hui-vertical-stack-card` editor, so you can configure the card through the graphical dashboard editor.
+  </Card>
+  <Card title="HACS default repository" icon="store" href="/installation">
+    Listed as a default repository in the Home Assistant Community Store (HACS), making discovery and installation straightforward without adding a custom repository URL.
+  </Card>
+</CardGroup>
+
+Vertical Stack In Card carries the HACS Default badge, meaning it is included in HACS out of the box and does not require adding a custom repository URL to install it.

@@ -1,0 +1,46 @@
+{
+  "projectType": "frontend",
+  "projectName": "Vertical Stack In Card",
+  "projectDescription": "A custom Home Assistant Lovelace card that groups multiple cards into a single sleek, seamless card with optional title, horizontal layout, and custom CSS styling.",
+  "theme": "palm",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "installation", "quickstart"]
+      },
+      {
+        "group": "Configuration",
+        "pages": ["configuration/options", "configuration/styling", "configuration/examples"]
+      },
+      {
+        "group": "Reference",
+        "pages": ["reference/faq", "reference/changelog"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Groups multiple Lovelace cards into a single sleek card",
+    "Optional title displayed at the top of the grouped card",
+    "Horizontal stacking mode for side-by-side card layout",
+    "Custom CSS styling via the styles option",
+    "HACS (Home Assistant Community Store) compatible",
+    "Visual UI editor support via the built-in Lovelace card editor",
+    "Supports divider row elements between cards",
+    "Automatic card size calculation for proper Lovelace layout"
+  ],
+  "publicApiSurface": [
+    "type: custom:vertical-stack-in-card",
+    "cards (list) — list of card configurations to stack",
+    "title (string) — optional title for the grouped card",
+    "horizontal (boolean) — stack cards side by side",
+    "styles (object) — custom CSS properties applied to child ha-card elements",
+    "setConfig(config) — Web Component config setter",
+    "getCardSize() — returns summed card size for Lovelace layout",
+    "getConfigElement() — returns Lovelace visual editor element",
+    "getStubConfig() — returns default stub configuration"
+  ]
+}

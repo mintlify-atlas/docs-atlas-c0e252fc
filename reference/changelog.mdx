@@ -1,0 +1,24 @@
+---
+title: "Vertical Stack In Card version history and changelog"
+description: "Release history for Vertical Stack In Card — what was introduced in each version of this custom Home Assistant Lovelace card for grouping dashboard cards."
+---
+
+This page documents the release history of Vertical Stack In Card. The current version is **1.0.1**.
+
+<Note>
+  The project follows GitHub releases for versioning. Check the [GitHub releases page](https://github.com/ofekashery/vertical-stack-in-card/releases) for the latest updates.
+</Note>
+
+## Version 1.0.1
+
+Initial public release of Vertical Stack In Card.
+
+- **Custom element registration** — The `VerticalStackInCard` class is defined and registered as the `vertical-stack-in-card` custom element via `customElements.define`.
+- **HACS integration** — A `hacs.json` manifest is included, enabling discovery and installation through the Home Assistant Community Store.
+- **Visual editor support** — `getConfigElement()` loads the built-in `hui-vertical-stack-card` editor and patches its `setConfig` to pass only the supported fields (`type`, `title`, `cards`), providing a working UI editor experience.
+- **Horizontal stacking** — When `horizontal: true` is set in the config, the content wrapper div uses `display: flex`, and each child card receives `flex: 1 1 0` and `min-width: 0` so cards share space evenly in a row.
+- **Custom CSS injection** — The `styles` config option accepts an object of CSS property/value pairs. These are applied directly to the `ha-card` element found in each child card's shadow root using `style.setProperty`.
+- **Divider support** — Child card entries with `type: divider` are created using `helpers.createRowElement()` instead of `helpers.createCardElement()`, rendering a standard horizontal divider row.
+- **Automatic card size calculation** — `getCardSize()` waits for all child cards to finish rendering, then sums the sizes returned by each child's `getCardSize()` method (falling back to `1` if unavailable) to report an accurate total card height to the Lovelace layout engine.
+- **Shadow DOM with open mode** — The component attaches a shadow root using `{ mode: 'open' }`, providing style isolation while keeping the shadow root accessible to external tooling.
+- **`window.customCards` registration** — The card pushes its metadata (type, name, description, and documentation URL) to `window.customCards` so HACS and other tooling can discover and list it.

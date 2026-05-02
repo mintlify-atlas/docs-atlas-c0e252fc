@@ -1,0 +1,77 @@
+---
+title: "Vertical Stack In Card YAML configuration examples"
+description: "Ready-to-use Vertical Stack In Card configuration examples covering vertical stacks, horizontal layouts, custom styles, and dividers between cards."
+---
+
+This page contains ready-to-use configuration examples for common Vertical Stack In Card use cases. Copy any example directly into your Lovelace dashboard configuration and adjust the entity IDs and card types to match your own setup.
+
+## Example 1: Basic vertical stack
+
+Stack multiple card types into a single grouped card. This is the default layout and requires only `type` and `cards`.
+
+```yaml
+type: 'custom:vertical-stack-in-card'
+title: My Card
+cards:
+  - type: glance
+    entities:
+      - sensor.temperature_sensor
+      - sensor.humidity_sensor
+      - sensor.motion_sensor
+  - type: entities
+    entities:
+      - switch.livingroom_tv
+      - switch.livingroom_ac
+      - light.ambient_lights
+```
+
+## Example 2: Horizontal layout
+
+Set `horizontal: true` to display cards side by side in a row. Each child card receives equal width using flexbox.
+
+```yaml
+type: 'custom:vertical-stack-in-card'
+horizontal: true
+cards:
+  - type: button
+    entity: switch.livingroom_tv
+  - type: button
+    entity: switch.livingroom_ac
+```
+
+## Example 3: Card with custom styles
+
+Use the `styles` option to apply CSS properties to child `ha-card` elements. In this example, the background of each child card is tinted using a CSS custom property.
+
+```yaml
+type: 'custom:vertical-stack-in-card'
+title: Climate
+cards:
+  - type: thermostat
+    entity: climate.living_room
+  - type: history-graph
+    entities:
+      - entity: sensor.living_room_temperature
+styles:
+  '--ha-card-background': 'rgba(0,150,200,0.05)'
+```
+
+## Example 4: Using dividers
+
+Lovelace's `divider` row type is handled specially in Vertical Stack In Card. When the source code encounters a card with `type: divider`, it uses `helpers.createRowElement` instead of `helpers.createCardElement`, rendering a visual separator between card sections.
+
+```yaml
+type: 'custom:vertical-stack-in-card'
+cards:
+  - type: entities
+    entities:
+      - light.bedroom
+  - type: divider
+  - type: entities
+    entities:
+      - switch.bedroom_fan
+```
+
+<Tip>
+  For a full list of all supported configuration options and their types, see the [configuration options reference](/configuration/options).
+</Tip>
